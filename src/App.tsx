@@ -8,6 +8,7 @@ import Dashboard from "./pages/dashboard";
 import Empresas from "./pages/empresas";
 import PerfilPage from "./pages/perfil";
 import Cadastro from "./pages/register";
+import Footer from "./pages/footer";
 
 function App() {
   return (
@@ -26,6 +27,8 @@ function App() {
           <Route path="/empresas" element={<Empresas />} />
         </Routes>
       </main>
+
+      <Footer />
     </div>
   );
 }

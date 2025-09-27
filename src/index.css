@@ -20,7 +20,28 @@ body {
     font-weight: bold;
     color: #10b981;
     font-family: "Inter", sans-serif;
+    flex-direction: row;
   }
+  
+   .header {
+    flex-direction: row; /* lado a lado */
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .header nav {
+    flex-direction: row; /* links em linha */
+    gap: 20px;
+  }
+
+  .header nav a {
+    font-size: 1.1rem;
+    margin-left: 16px;
+    text-decoration: none;
+    color: #fff;
+  }
+}
 
   .logo {
     display: flex;
@@ -30,12 +51,6 @@ body {
     font-size: 20px;
   }
 
-  .nav a {
-    margin-left: 16px;
-    text-decoration: none;
-    color: #fff;
-  }
-}
 
 /* Estilos para telas menores (mobile) */
 @media (max-width: 767px) {
@@ -68,7 +83,7 @@ body {
     font-size: 16px;
   }
   .user-info {
-    margin-left: lest;
+    margin-left: lest; /* empurra para o lado direito */
     font-size: 1rem;
     color: #f1f5f9;
     display: flex;
@@ -97,6 +112,7 @@ body {
   background: linear-gradient(90deg, #171f73, #342cb8);
 }
 
+/* fundo gradiente */
 .landing {
   min-height: 100vh;
   background: linear-gradient(135deg, #1a1a4b, #342cb8);
@@ -131,7 +147,7 @@ body {
   justify-content: space-between;
   gap: 2rem;
   padding: 2rem;
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* opcional para responsividade */
 }
 
 .metrics {
@@ -177,6 +193,7 @@ body {
   transform: translateY(-2px);
 }
 
+/* destaques */
 .highlights {
   background: rgba(162, 41, 41, 0.08);
   padding: 2rem;
@@ -401,8 +418,8 @@ input {
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
+  grid-template-columns: repeat(2, 1fr); /* duas colunas fixas */
+  gap: 40px; /* espaçamento entre os cards */
   padding: 60px 20px;
   max-width: 1000px;
   margin: 0 auto;
@@ -444,7 +461,7 @@ input {
 }
 @media (max-width: 767px) {
   .plans {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* uma coluna para mobile */
     padding: 40px 16px;
     gap: 24px;
   }
@@ -475,7 +492,7 @@ input {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: 100vh; /* ocupa a tela inteira */
   padding: 20px;
 }
 .dashboard {
@@ -568,6 +585,106 @@ input {
   background-color: #ef4444;
 }
 
+/* =========================
+   Tabela de comentários
+   ========================= */
+.comments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+  table-layout: auto;
+}
+
+/* cabeçalho e células */
+.comments-table th,
+.comments-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #4949e7;
+  text-align: left;
+  word-wrap: break-word;
+}
+
+.comments-table th {
+  background-color: #6366f1;
+  font-weight: 700;
+  color: black;
+}
+
+.comments-table td {
+  background-color: #352fab;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Botão de exclusão */
+.btn-delete {
+  background-color: #4949e7;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-delete:hover {
+  background-color: #ef4444;
+}
+
+/* =========================
+   Responsividade
+   ========================= */
+
+/* Permite scroll horizontal em telas médias */
+@media (max-width: 900px) {
+  .comments-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-radius: 8px;
+  }
+}
+
+/* Modo "cards" em telas muito pequenas */
+@media (max-width: 600px) {
+  .comments-table,
+  .comments-table thead,
+  .comments-table tbody,
+  .comments-table th,
+  .comments-table td,
+  .comments-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .comments-table thead {
+    display: none; /* esconde cabeçalho */
+  }
+
+  .comments-table tr {
+    margin-bottom: 1rem;
+    border: 1px solid #4949e7;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .comments-table td {
+    text-align: left;
+    padding: 0.75rem;
+    position: relative;
+    background-color: #2b2d91;
+  }
+
+  /* Label do cabeçalho antes de cada valor */
+  .comments-table td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #10b981;
+  }
+}
+
 /* Gráfico de pizza */
 .pie-chart {
   display: flex;
@@ -595,13 +712,13 @@ input {
 .metrics h2 {
   font-size: 1.6rem;
   margin-bottom: 1.5rem;
-  color: #fff;
+  color: #fff; /* pode ajustar conforme fundo */
 }
 
 .metrics-grid {
   display: flex;
   gap: 1.5rem;
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* fica responsivo */
 }
 
 .metric-card {
@@ -617,6 +734,83 @@ input {
 
 .metric-card:hover {
   transform: translateY(-5px);
+}
+
+/* =========================
+   Responsividade Dashboard
+   ========================= */
+@media (max-width: 1024px) {
+  .dashboard {
+    max-width: 95%;
+    padding: 1.5rem;
+  }
+
+  .metrics-grid {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 1rem;
+  }
+
+  /* formulário vira coluna */
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form input,
+  .search-form .btn {
+    width: 100%;
+  }
+
+  .comments-table th,
+  .comments-table td {
+    font-size: 0.9rem;
+    padding: 0.5rem;
+  }
+
+  .metric-card {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    margin: 1rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+  }
+
+  .dashboard h2,
+  .dashboard h3 {
+    font-size: 1.2rem;
+  }
+
+  .search-form input {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+
+  .btn,
+  .btn-delete {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  .metric-card {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .metric-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .metric-icon {
+    font-size: 1.5rem;
+  }
 }
 
 .metric-icon {
@@ -657,4 +851,43 @@ input {
   margin: 0.5rem 0 1rem;
   padding: 0.5rem;
   font-size: 1rem;
+}
+
+.footer {
+  background: linear-gradient(90deg, #2e38a0, #342cb8);
+  color: #cbd5e1; /* cinza claro */
+  padding: 10px 10px;
+  text-align: center;
+  margin-top: 0px;
+  font-size: 14px;
+}
+
+.footer h3 {
+  color: #10b981; /* verde destaque */
+  margin-bottom: 10px;
+}
+
+.footer p {
+  margin: 5px 0;
+}
+
+.footer-links {
+  margin: 20px 0;
+}
+
+.footer-links a {
+  color: #cbd5e1;
+  margin: 0 12px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #10b981; /* verde no hover */
+}
+
+.footer-copy {
+  font-size: 14px;
+  margin-top: 15px;
+  color: #94a3b8; /* cinza mais suave */
 }
